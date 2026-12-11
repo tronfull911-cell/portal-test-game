@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Активация промокода</title>
   
-  <!-- 1. Подключение SDK согласно документации -->
+  <!-- Подключение SDK Portal для корректного запуска на платформе -->
   <script src="https://sdk.portalapp.games/sdk.umd.js"></script>
   
   <style>
@@ -80,22 +80,16 @@
 </head>
 <body>
 
-  <!-- 2. Инициализация SDK и Оверлея строго по документации -->
+  <!-- Инициализация SDK (базовая, без промокодов) -->
   <script>
     window.addEventListener('DOMContentLoaded', async () => {
       try {
-        // Инициализация SDK (передаем ваш botId)
         await window.PortalSDK.initialize(9033643987);
-        
-        // Инициализация оверлея (передаем тот же botId)
         window.PortalSDK.initializeOverlay({ botId: 9033643987 });
-        
-        // Сообщаем платформе, что игра готова
         window.PortalSDK.gameReady();
-        
-        console.log('PortalSDK и оверлей успешно инициализированы');
+        console.log('PortalSDK инициализирован');
       } catch (error) {
-        console.error('Ошибка инициализации PortalSDK:', error);
+        console.error('Ошибка SDK:', error);
       }
     });
   </script>
